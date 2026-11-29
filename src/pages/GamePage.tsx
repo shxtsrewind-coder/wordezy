@@ -14,6 +14,7 @@ import { SettingsModal } from '../components/SettingsModal.tsx';
 import { StatsModal } from '../components/StatsModal.tsx';
 import type { ProfileStats } from '../components/StatsModal.tsx';
 import { AuthModal } from '../components/AuthModal.tsx';
+import { GameTopBar } from '../components/GameTopBar.tsx';
 import { LeaderboardModal } from '../components/LeaderboardModal.tsx';
 import { ACHIEVEMENTS, computeAchievements } from '../lib/achievements.ts';
 import { reportChallengeScore } from '../lib/challenge.ts';
@@ -309,7 +310,6 @@ export const GamePage: React.FC = () => {
   }, [active, phase, showHelp, showStats, showLeaderboard, showSettings, practiceLocked, settings.onscreenOnly]);
 
   const achievements = useMemo(() => (profile ? computeAchievements(profile) : []), [profile]);
-  const earnedCount = achievements.filter((a) => a.earned).length;
 
   const shareText = useMemo(() => {
     if (mode !== 'daily' || dailyRound.status === 'in_progress') return null;
@@ -364,69 +364,20 @@ export const GamePage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-ink text-paper flex flex-col">
-      {/* Header */}
-      <header className="border-b border-rule px-3 py-3 flex items-center justify-between max-w-[420px] w-full mx-auto">
-        <div className="flex items-center gap-2">
-          <WordmarkTiles />
-          <span className="sr-only min-[400px]:not-sr-only font-display font-semibold text-base tracking-wide text-paper">Wordezy</span>
-        </div>
-        <div className="flex items-center gap-0.5">
-          {mode === 'daily' && (
-            <span
-              className="flex items-center gap-1 text-[11px] font-mono font-medium text-correct bg-correct-soft border border-correct-dim/50 px-2 py-1 rounded"
-              title="Current streak"
-            >
-              <Flame className="w-3 h-3" />
-              {profile?.current_streak ?? 0}
-            </span>
-          )}
-          {profile && (
-            <button
-              type="button"
-              onClick={() => setShowStats(true)}
-              className="hidden min-[440px]:flex items-center gap-1 text-[11px] font-mono font-medium text-present bg-present-soft border border-present-dim/50 px-2 py-1 rounded mr-1 cursor-pointer hover:border-present transition-colors"
-              title="Achievements earned"
-              aria-label={`${earnedCount} of ${ACHIEVEMENTS.length} achievements earned`}
-            >
-              <Trophy className="w-3 h-3" />
-              {earnedCount}/{ACHIEVEMENTS.length}
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setShowLeaderboard(true)}
-            className="p-1.5 rounded-full hover:bg-surface text-muted hover:text-paper cursor-pointer transition-colors"
-            aria-label="Speed leaderboard"
-          >
-            <Trophy className="w-[18px] h-[18px]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowHelp(true)}
-            className="p-1.5 rounded-full hover:bg-surface text-muted hover:text-paper cursor-pointer transition-colors"
-            aria-label="How to play"
-          >
-            <HelpCircle className="w-[18px] h-[18px]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowStats(true)}
-            className="p-1.5 rounded-full hover:bg-surface text-muted hover:text-paper cursor-pointer transition-colors"
-            aria-label="Statistics"
-          >
-            <BarChart3 className="w-[18px] h-[18px]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowSettings(true)}
-            className="p-1.5 rounded-full hover:bg-surface text-muted hover:text-paper cursor-pointer transition-colors"
-            aria-label="Settings"
-          >
-            <SettingsIcon className="w-[18px] h-[18px]" />
-          </button>
-        </div>
-      </header>
+    <div className="bgw-page min-h-screen bg-ink text-paper flex flex-col">
+      <GameTopBar
+        title="Wordezy"
+        logo={<WordmarkTiles />}
+        left={[
+          { label: "How to play", icon: <HelpCircle />, onClick: () => setShowHelp(true) },
+          { label: "Settings", icon: <SettingsIcon />, onClick: () => setShowSettings(true) },
+        ]}
+        right={[
+          ...(mode === 'daily' ? [{ label: "Streak", icon: <Flame />, value: profile?.current_streak ? profile.current_streak : undefined, active: !!profile?.current_streak }] : []),
+          { label: "Stats", icon: <BarChart3 />, onClick: () => setShowStats(true), hideOnPhone: true },
+          { label: "Leaderboard", icon: <Trophy />, onClick: () => setShowLeaderboard(true) },
+        ]}
+      />
 
       {/* Mode Tabs */}
       <div className="flex justify-center py-4 px-4">
