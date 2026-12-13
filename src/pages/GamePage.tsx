@@ -555,6 +555,7 @@ export const GamePage: React.FC = () => {
       {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
       {showStats && (
         <StatsModal
+          isGuest={isAnonymous}
           stats={profile}
           achievements={achievements}
           onClose={() => setShowStats(false)}

@@ -33,9 +33,10 @@ interface StatsModalProps {
   onClose: () => void;
   shareText?: string | null;
   showCountdown?: boolean;
+  isGuest?: boolean;
 }
 
-export const StatsModal: React.FC<StatsModalProps> = ({ stats, achievements = [], onClose, shareText, showCountdown }) => {
+export const StatsModal: React.FC<StatsModalProps> = ({ stats, achievements = [], onClose, shareText, showCountdown, isGuest }) => {
   const [countdown, setCountdown] = useState(msUntilNextUtcMidnight());
   const [copied, setCopied] = useState(false);
 
@@ -103,6 +104,33 @@ export const StatsModal: React.FC<StatsModalProps> = ({ stats, achievements = []
               </span>
             </div>
 
+            {isGuest ? (
+              <div className="relative rounded-md border border-rule overflow-hidden">
+                <div className="space-y-1.5 p-3 blur-[3px] select-none pointer-events-none" aria-hidden="true">
+                  <h3 className="text-[11px] font-mono text-muted">Guess distribution</h3>
+                  {[2, 5, 8, 6, 3, 1].map((w, i) => (
+                    <div key={i} className="flex items-center gap-2 text-xs">
+                      <span className="w-3 text-muted font-mono">{i + 1}</span>
+                      <div className="flex-1 h-4 bg-absent rounded-[4px] overflow-hidden">
+                        <div className="h-full bg-correct" style={{ width: `${w * 12}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center bg-surface/70">
+                  <p className="text-sm font-semibold text-paper">See your full stats history</p>
+                  <p className="text-xs text-muted leading-snug">
+                    Your guess chart and history are for members. As a guest, your streak lives only in this browser.
+                  </p>
+                  <a
+                    href={`https://bgameworld.com/join/?next=${encodeURIComponent(typeof location !== 'undefined' ? location.href : '')}`}
+                    className="py-1.5 px-4 rounded-md bg-correct hover:bg-correct-dim text-white text-sm font-medium"
+                  >
+                    Join free
+                  </a>
+                </div>
+              </div>
+            ) : (
             <div className="space-y-1.5">
               <h3 className="text-[11px] font-mono text-muted">Guess distribution</h3>
               {stats.guess_distribution.map((count, i) => (
@@ -119,6 +147,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({ stats, achievements = []
                 </div>
               ))}
             </div>
+            )}
 
             {achievements.length > 0 && (
               <div className="space-y-2">
