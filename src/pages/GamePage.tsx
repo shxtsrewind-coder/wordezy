@@ -317,7 +317,7 @@ export const GamePage: React.FC = () => {
       title: `Wordezy No. ${puzzleNumber(challengeDate.current)}`,
       feedback: dailyRound.feedback,
       attempt: dailyRound.status === 'won' ? dailyRound.guesses.length : null,
-      url: 'https://wordezy.bgameworld.com',
+      url: 'https://bgameworld.com/play/wordezy/',
       highContrast: settings.highContrast,
       hardMode: settings.hardMode,
     });

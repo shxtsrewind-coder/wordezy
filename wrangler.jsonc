@@ -6,8 +6,13 @@
   // Build step (run by Cloudflare before deploy): `npm run build` → dist/
   // Deploy step: `npx wrangler deploy`
   "name": "wordezy",
+  "main": "worker.js",
+  // "yes" sends wordezy.bgameworld.com to bgameworld.com/play/wordezy/ (see worker.js)
+  "vars": { "MOVED": "no" },
   "compatibility_date": "2026-01-01",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "directory": "./dist",
     // react-router's HashRouter keeps everything at the physical "/" URL,
     // so any path that isn't a real file in dist/ should fall back to

@@ -1,6 +1,36 @@
 <!doctype html>
 <html lang="en" class="dark">
   <head>
+    <script>
+      // Moved from wordezy.bgameworld.com: once per browser, copy over what this game saved
+      // there (see __bgw-handover.html), then reload so the game picks it up.
+      (function () {
+        var OLD = "https:/" + "/wordezy.bgameworld.com", // kept apart so link updates leave it alone
+            FLAG = "bgw-moved:wordezy", TRIES = FLAG + ":tries";
+        if (location.hostname !== "bgameworld.com") return;
+        try { if (localStorage.getItem(FLAG)) return; var n = +(localStorage.getItem(TRIES) || 0); if (n >= 3) return; localStorage.setItem(TRIES, n + 1); } catch (e) { return; }
+        var frame = document.createElement("iframe"), done = false;
+        function finish(changed) {
+          if (done) return; done = true;
+          removeEventListener("message", onMessage); frame.remove();
+          if (changed === undefined) return; // no answer: try again next visit
+          try { localStorage.setItem(FLAG, "1"); localStorage.removeItem(TRIES); } catch (e) {}
+          if (changed) location.reload();
+        }
+        function onMessage(e) {
+          if (e.origin !== OLD || !e.data || e.data.bgwHandover !== 1) return;
+          var items = e.data.items || {}, changed = false;
+          for (var k in items) try { if (localStorage.getItem(k) !== items[k]) { localStorage.setItem(k, items[k]); changed = true; } } catch (x) {}
+          finish(changed);
+        }
+        addEventListener("message", onMessage);
+        frame.hidden = true; frame.setAttribute("aria-hidden", "true"); frame.tabIndex = -1;
+        frame.src = OLD + "/__bgw-handover.html";
+        document.documentElement.appendChild(frame);
+        setTimeout(function () { finish(); }, 8000);
+      })();
+    </script>
+
     <meta charset="UTF-8" />
 
     <!--
@@ -34,7 +64,7 @@
       content="Guess the 5-letter word in 6 tries. One new word every day, shared by every player — plus unlimited practice rounds anytime."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://wordezy.bgameworld.com/" />
+    <link rel="canonical" href="https://bgameworld.com/play/wordezy/" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="author" content="bgameworld.com" />
 
@@ -46,8 +76,8 @@
       content="Guess the 5-letter word in 6 tries. One new word every day, shared by every player — plus unlimited practice rounds anytime."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://wordezy.bgameworld.com/" />
-    <meta property="og:image" content="https://wordezy.bgameworld.com/og-image.jpg" />
+    <meta property="og:url" content="https://bgameworld.com/play/wordezy/" />
+    <meta property="og:image" content="https://bgameworld.com/play/wordezy/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -61,7 +91,7 @@
       name="twitter:description"
       content="Guess the 5-letter word in 6 tries. One new word every day, shared by every player."
     />
-    <meta name="twitter:image" content="https://wordezy.bgameworld.com/og-image.jpg" />
+    <meta name="twitter:image" content="https://bgameworld.com/play/wordezy/og-image.jpg" />
 
     <!-- Icons & home-screen install -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -80,7 +110,7 @@
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "name": "Wordezy",
-        "url": "https://wordezy.bgameworld.com/",
+        "url": "https://bgameworld.com/play/wordezy/",
         "description": "Guess the 5-letter word in 6 tries. One new word every day, shared by every player.",
         "genre": ["Puzzle", "Word Game"],
         "applicationCategory": "Game",
