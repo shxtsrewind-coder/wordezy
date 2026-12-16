@@ -232,6 +232,47 @@
       <div class="wl-loader-caption">Shuffling the letters&hellip;</div>
     </div>
     <div id="root"></div>
+    <!-- About this game: plain text under the game, so players and search engines can read how it works. -->
+    <section class="bgw-about" id="about-wordezy" aria-labelledby="bgw-about-title">
+      <style>
+.bgw-about{background:#f7f4ec;color:#1f2328;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;border-top:1px solid #e4ded0;text-align:left}
+.bgw-about *{box-sizing:border-box}
+.bgw-about .in{max-width:680px;margin:0 auto;padding:40px 16px 32px}
+.bgw-about h2{font-size:26px;line-height:1.25;margin:0 0 12px;color:#111;font-weight:800}
+.bgw-about h3{font-size:19px;line-height:1.3;margin:28px 0 8px;color:#111;font-weight:700}
+.bgw-about h4{font-size:16px;margin:16px 0 4px;color:#111;font-weight:700}
+.bgw-about p,.bgw-about li{margin:0 0 10px;color:#2b2f36}
+.bgw-about ol,.bgw-about ul{margin:0 0 10px;padding-left:22px}
+.bgw-about ol{list-style:decimal}
+.bgw-about ul{list-style:disc}
+.bgw-about li{padding-left:2px}
+.bgw-about a{color:#1d4ed8;text-decoration:underline;text-underline-offset:2px}
+.bgw-about .more{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bgw-about .more li{margin:0;padding:0}
+.bgw-about .more a{display:inline-block;padding:6px 12px;border:1px solid #d8d1c0;border-radius:999px;background:#fff;color:#1f2328;text-decoration:none;font-size:14px}
+.bgw-about .more a:hover{border-color:#1f2328}
+.bgw-about .foot{margin-top:32px;padding-top:16px;border-top:1px solid #e4ded0;font-size:14px;color:#5b616b}
+.bgw-about .foot a{color:#5b616b;margin-right:14px;display:inline-block;margin-bottom:6px}
+</style>
+      <div class="in">
+        <h2 id="bgw-about-title">About Wordezy</h2>
+        <p>Wordezy is a free daily word game. There is one hidden five-letter word each day, the same for every player, and you have six guesses to find it. After every guess the tiles change colour to show which letters are right, which are in the word but in the wrong place, and which are not in the word at all.</p>
+        <h3>How to play Wordezy</h3>
+        <ol><li>Type any real five-letter word and press Enter.</li><li>Green means the letter is in the word and in the right square. Yellow means it is in the word but belongs somewhere else. Grey means it is not in the word.</li><li>Use those clues to make a better guess. The keyboard below the board colours every letter you have tried, so you can see at a glance what is left.</li><li>Find the word within six guesses to solve the day. If you run out, the answer is shown so you can learn it for next time.</li></ol>
+        <h3>A quick example</h3>
+        <p>Say the hidden word is GUARD and you open with CRANE. The A turns green, the R turns yellow and C, N and E go grey, so the word has A in the middle, an R somewhere other than the second square, and no C, N or E. SHARP turns both A and R green, which leaves GUARD, BOARD, DWARF and QUART. Instead of trying them one by one, BOARD tests B, O and D in one go. B and O go grey and D turns green, so the answer has to be GUARD, found on the fourth guess.</p>
+        <h3>Tips</h3>
+        <ul><li>Open with a word that uses five different, common letters and two or three vowels, such as CRANE or SLATE.</li><li>A yellow letter tells you two things: the letter is in the word, and it is not in that square. Move it on your next guess.</li><li>Letters can repeat. Roughly one answer in four uses a letter twice, as in LEVEL or GEESE.</li><li>When several words still fit, use a guess that tests as many of the doubtful letters as possible, even if it cannot be the answer.</li></ul>
+        <h3>Wordezy questions</h3>
+        <h4>When does the word change?</h4><p>Every day at midnight UTC. A player in Lagos and a player in London solve the same word on the same day.</p><h4>Can I play more than once a day?</h4><p>Yes. Besides the daily word there is one practice round a day with a different word. It does not count toward your streak or the leaderboard.</p><h4>How does the leaderboard work?</h4><p>Solved puzzles are ranked by how quickly you found the word. Only your first finish of the day counts.</p><h4>Do I need an account?</h4><p>No. You can play straight away. A free account keeps your streak and statistics if you switch to another phone or computer.</p>
+        <p>For strategy, worked examples and common mistakes, read the full <a href="/games/wordezy/">Wordezy guide</a>.</p>
+        <h3>More free games on BGameWorld</h3>
+        <ul class="more"><li><a href="/play/wordezy-search/">Wordezy Search</a></li><li><a href="/play/wordezy-scramble/">Wordezy Scramble</a></li><li><a href="/play/wordezy-ladder/">Wordezy Ladder</a></li><li><a href="/play/warmezy/">Warmezy</a></li><li><a href="/play/letterezy/">Letterezy</a></li><li><a href="/play/lingoezy/">Lingoezy</a></li><li><a href="/play/sortezy/">Sortezy</a></li><li><a href="/play/linkezy/">Linkezy</a></li><li><a href="/play/mergezy/">Mergezy</a></li><li><a href="/play/when-and-where/">When &amp; Where</a></li></ul>
+        <nav class="foot" aria-label="BGameWorld">
+          <a href="/">BGameWorld home</a><a href="/games/">All games</a><a href="/tips/">Puzzle tips</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+        </nav>
+      </div>
+    </section>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
